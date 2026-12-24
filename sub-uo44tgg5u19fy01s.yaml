@@ -1,0 +1,25 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+proxies:
+  - name: "UR-RCN-US-HTTPS"
+    type: http
+    server: 06hagk91p8dercvkg5ta3jhsenon0fio6t5m665cs500fatag7djrcs3o8.by-us-fmt-5-edge-4.bringyour.com
+    port: 7161
+    tls: true
+  - name: "UR-RCN-US-HTTP"
+    type: http
+    server: by-us-fmt-5-edge-4.bringyour.com
+    port: 7160
+    username: "06HAGK91P8DERCVKG5TA3JHSENON0FIO6T5M665CS500FATAG7DJRCS3O8"
+    password: ""
+    tls: false
+proxy-groups:
+  - name: "URnetwork"
+    type: select
+    proxies:
+      - "UR-RCN-US-HTTPS"
+      - "UR-RCN-US-HTTP"
+rules:
+  - MATCH,URnetwork
